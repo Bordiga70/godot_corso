@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3 uid="uid://b2ubslndw4lr3"]
+
+[ext_resource type="Script" path="res://collectable_sphere.gd" id="1_uhqma"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_peevb"]
+albedo_color = Color(0.635294, 0.721569, 0.403922, 1)
+emission_enabled = true
+emission = Color(0.273873, 0.273873, 0.273873, 1)
+emission_energy_multiplier = 16.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_plsdx"]
+material = SubResource("StandardMaterial3D_peevb")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_fo37x"]
+
+[node name="CollectableSphere" type="Area3D"]
+script = ExtResource("1_uhqma")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_plsdx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_fo37x")
